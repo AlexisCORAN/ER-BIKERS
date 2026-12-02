@@ -1,0 +1,20 @@
+name: Pipeline Principal - ER Bikers
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  calidad:
+    name: 1. Auditoría de código
+    uses: ./.github/workflows/validar.yml
+
+  despliegue:
+    name: 2. Despliegue en producción
+    needs: calidad
+    uses: ./.github/workflows/desplegar.yml
