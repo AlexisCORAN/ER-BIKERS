@@ -1,16 +1,14 @@
-name: Publicar public_html en gh-pages
+name: Módulo - Despliegue
 
 on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: write
 
 jobs:
-  deploy:
+  publicar:
+    name: Publicar public_html en gh-pages
     runs-on: ubuntu-latest
     steps:
       - name: Descargar rama main
@@ -18,7 +16,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Extraer contenido de public_html y subir a la raiz de gh-pages
+      - name: Extraer public_html y subir a gh-pages
         run: |
           git subtree split --prefix public_html -b deploy-gh
           git push origin deploy-gh:refs/heads/gh-pages --force

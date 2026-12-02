@@ -1,0 +1,43 @@
+name: Módulo - Validación
+
+on:
+  workflow_call:
+
+jobs:
+  lint:
+    name: Validar HTML, CSS y JS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar sintaxis de CSS (Stylelint)
+        run: |
+          npm install --prefix /tmp/lint stylelint stylelint-config-recommended
+          echo '{"extends": "stylelint-config-recommended"}' > /tmp/lint/.stylelintrc.json
+          /tmp/lint/node_modules/.bin/stylelint "public_html/css/*.css" --config /tmp/lint/.stylelintrc.json
+
+      - name: Validar estructura de HTML5 (html-validate)
+        run: |
+          cat << 'EOF' > /tmp/.htmlvalidate.json
+          {
+            "extends": ["html-validate:recommended"],
+            "rules": {
+              "void-style": "off",
+              "no-trailing-whitespace": "off",
+              "no-deprecated-attr": "off",
+              "wcag/h64": "off"
+            }
+          }
+          EOF
+          npx --yes html-validate --config /tmp/.htmlvalidate.json "public_html/*.html"
+
+      - name: Validar sintaxis de JavaScript
+        run: find public_html/js -name "*.js" -exec node --check {} +
+
+      - name: Validar paleta hexadecimal en CSS
+        run: |
+          if grep -rn "rgba(" public_html/css/; then
+            echo "Error: Se encontró rgba() en CSS. Usa colores hexadecimales."
+            exit 1
+          fi
