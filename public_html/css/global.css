@@ -219,6 +219,7 @@ ul {
     background: transparent;
     border: none;
     padding: 0;
+    cursor: pointer;
 }
 
 .boton-menu span {
@@ -304,7 +305,7 @@ ul {
     margin-bottom: 14px;
 }
 
-.bloque-pie p, .bloque-pie li, .bloque-pie a {
+.bloque-pie p, .bloque-pie li, .bloque-pie ul li a {
     color: #9aa1a9;
     font-size: 0.9rem;
 }
@@ -313,7 +314,7 @@ ul {
     margin-bottom: 8px;
 }
 
-.bloque-pie a:hover {
+.bloque-pie ul li a:hover {
     color: #2d8cff;
 }
 
