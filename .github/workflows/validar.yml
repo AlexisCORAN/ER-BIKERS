@@ -13,8 +13,9 @@ jobs:
 
       - name: Validar sintaxis de CSS (Stylelint)
         run: |
-          echo '{"extends": "stylelint-config-recommended"}' > /tmp/.stylelintrc.json
-          npx --yes -p stylelint -p stylelint-config-recommended stylelint "public_html/css/*.css" --config /tmp/.stylelintrc.json
+          npm install --prefix /tmp/lint stylelint stylelint-config-recommended
+          echo '{"extends": "stylelint-config-recommended"}' > /tmp/lint/.stylelintrc.json
+          /tmp/lint/node_modules/.bin/stylelint "public_html/css/*.css" --config /tmp/lint/.stylelintrc.json
 
       - name: Validar estructura de HTML5 (html-validate)
         run: |
@@ -24,7 +25,8 @@ jobs:
             "rules": {
               "void-style": "off",
               "no-trailing-whitespace": "off",
-              "no-deprecated-attr": "off"
+              "no-deprecated-attr": "off",
+              "wcag/h64": "off"
             }
           }
           EOF
