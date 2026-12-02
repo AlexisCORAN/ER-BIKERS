@@ -1,0 +1,45 @@
+name: CI - Validación de HTML, CSS y JS
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validar-codigo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: 1. Validar sintaxis de CSS (Stylelint)
+        run: |
+          echo '{"extends": "stylelint-config-recommended"}' > /tmp/.stylelintrc.json
+          npx --yes -p stylelint -p stylelint-config-recommended stylelint "public_html/css/*.css" --config /tmp/.stylelintrc.json
+
+      - name: 2. Validar estructura de HTML5 (html-validate)
+        run: |
+          cat << 'EOF' > /tmp/.htmlvalidate.json
+          {
+            "extends": ["html-validate:recommended"],
+            "rules": {
+              "void-style": "off",
+              "no-trailing-whitespace": "off",
+              "no-deprecated-attr": "off"
+            }
+          }
+          EOF
+          npx --yes html-validate --config /tmp/.htmlvalidate.json "public_html/*.html"
+
+      - name: 3. Validar sintaxis de JavaScript
+        run: find public_html/js -name "*.js" -exec node --check {} +
+
+      - name: 4. Validar reglas propias del proyecto
+        run: |
+          if grep -rn "rgba(" public_html/css/; then
+            echo "Error: Se encontró rgba() en CSS. Usa colores hexadecimales."
+            exit 1
+          fi
