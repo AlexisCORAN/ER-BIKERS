@@ -305,16 +305,18 @@ ul {
     margin-bottom: 14px;
 }
 
-.bloque-pie p, .bloque-pie li, .bloque-pie ul li a {
+.pie-pagina .bloque-pie p,
+.pie-pagina .bloque-pie li,
+.pie-pagina .bloque-pie ul li a {
     color: #9aa1a9;
     font-size: 0.9rem;
 }
 
-.bloque-pie ul li {
+.pie-pagina .bloque-pie ul li {
     margin-bottom: 8px;
 }
 
-.bloque-pie ul li a:hover {
+.pie-pagina .bloque-pie ul li a:hover {
     color: #2d8cff;
 }
 
