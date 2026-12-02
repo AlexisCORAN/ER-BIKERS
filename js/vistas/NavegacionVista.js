@@ -2,11 +2,43 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/javascript.js to edit this template
  */
+
 class NavegacionVista {
     constructor() {
-        this.botonMenu = document.getElementById('btnMenu');
-        this.barraNavegacion = document.getElementById('navPrincipal');
-        this.indicadorCarrito = document.getElementById('contadorCarrito');
+        this.botonMenu = null;
+        this.barraNavegacion = null;
+        this.indicadorCarrito = null;
+    }
+
+    cargarComponentes(totalUnidades) {
+        const contenedorHeader = document.getElementById('contenedorHeader');
+        const contenedorFooter = document.getElementById('contenedorFooter');
+
+        if (contenedorHeader) {
+            fetch('componentes/header.html')
+                .then(response => response.text())
+                .then(data => {
+                    contenedorHeader.innerHTML = data;
+
+                    this.botonMenu = document.getElementById('btnMenu');
+                    this.barraNavegacion = document.getElementById('navPrincipal');
+                    this.indicadorCarrito = document.getElementById('contadorCarrito');
+
+                    this.habilitarMenuDesplegable();
+                    this.marcarSeccionActual();
+                    this.actualizarIndicadorCarrito(totalUnidades);
+                })
+                .catch(error => console.error('Error al cargar el header:', error));
+        }
+
+        if (contenedorFooter) {
+            fetch('componentes/footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    contenedorFooter.innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar el footer:', error));
+        }
     }
 
     habilitarMenuDesplegable() {
@@ -56,4 +88,3 @@ class NavegacionVista {
         setTimeout(() => cuadroAviso.remove(), 3000);
     }
 }
-
