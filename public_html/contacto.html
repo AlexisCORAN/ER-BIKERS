@@ -5,7 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Contacto y Soporte | ER Bikers</title>
 
-        <link href="css/estilos.css" rel="stylesheet" type="text/css">
+        <link href="css/global.css" rel="stylesheet" type="text/css">
+        <link href="css/contacto.css" rel="stylesheet" type="text/css">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,28 +19,8 @@
         <link rel="manifest" href="imagenes/favicon_io/site.webmanifest">
     </head>
     <body>
-        <header class="cabecera">
-            <div class="contenedor barra-superior">
-                <a href="index.html" class="marca">
-                    <img src="imagenes/favicon_io/android-chrome-192x192.png" alt="Logo ER Bikers" class="logo-marca">
-                    <span>ER BIKERS</span>
-                </a>
-                <button type="button" class="boton-menu" id="btnMenu" aria-label="Abrir menú" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <nav class="navegacion" id="navPrincipal">
-                    <a href="index.html">Inicio</a>
-                    <a href="nosotros.html">Nosotros</a>
-                    <a href="productos.html">Catálogo</a>
-                    <a href="contacto.html">Contacto</a>
-                    <a href="productos.html#seccionCarrito" class="enlace-carrito">
-                        Carrito <span class="contador-carrito" id="contadorCarrito">0</span>
-                    </a>
-                </nav>
-            </div>
-        </header>
+
+        <div id="contenedorHeader"></div>
 
         <main>
             <section class="portada">
@@ -209,6 +190,8 @@
             </section>
         </main>
 
+        <div id="contenedorFooter"></div>
+
         <!-- Modelos -->
         <script src="js/modelos/CatalogoModelo.js"></script>
         <script src="js/modelos/CarritoModelo.js"></script>
@@ -225,45 +208,6 @@
         <script src="js/controladores/CatalogoControlador.js"></script>
         <script src="js/controladores/AtencionControlador.js"></script>
         <script src="js/aplicacion.js"></script>
-
-        <footer class="pie-pagina" id="pieContacto">
-            <div class="contenedor columnas-pie">
-                <div class="bloque-pie">
-                    <h4>ER BIKERS</h4>
-                    <p>Accesorios y equipamiento para motociclistas. Seguridad, estilo y calidad en cada recorrido.</p>
-                </div>
-                <div class="bloque-pie">
-                    <h4>Atención al cliente</h4>
-                    <ul>
-                        <li><a href="contacto.html#sugerencias">Consultas y Sugerencias</a></li>
-                        <li><a href="contacto.html#reclamaciones">Libro de Reclamaciones</a></li>
-                        <li><a href="preguntas.html">Preguntas Frecuentes</a></li>
-                    </ul>
-                </div>
-                <div class="bloque-pie">
-                    <h4>Contáctanos</h4>
-                    <ul>
-                        <li><strong>WhatsApp:</strong> +51 987 654 321</li>
-                        <li><strong>Correo:</strong> soporte@erbikers.pe</li>
-                        <li><strong>Horario:</strong> Lun. a Sáb. 9:00 am - 7:00 pm</li>
-                    </ul>
-                </div>
-                <div class="bloque-pie bloque-mapa">
-                    <h4>Encuéntranos</h4>
-                    <div class="mapa-mini">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.3120309872256!2d-77.07276982509394!3d-11.952884940159558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105d1d877f532d7%3A0x8db19fe8e1f40feb!2sUNIVERSITY%20UTP%20-%20NORTH%20LIMA!5e0!3m2!1sen!2spe!4v1789146422530!5m2!1sen!2spe" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                    </div>
-                </div>
-                <div class="bloque-pie">
-                    <h4>Ubicación</h4>
-                    <p>Lima, Perú</p>
-                    <p>Atención y envíos a provincias del Perú.</p>
-                </div>
-            </div>
-            <div class="pie-legal">
-                &copy; 2026 ER Bikers. Todos los derechos reservados. Desarrollado por Alexis C.
-            </div>
-        </footer>
 
     </body>
 </html>

@@ -61,12 +61,8 @@ class CarritoModelo {
         const productosActualizados = productosSeleccionados.map(producto => {
 
             if (producto.id === codigo) {
-                const productoModificado = {
-                    ...producto,
-                    cantidad: producto.cantidad + variacion
-                };
-
-                return productoModificado;
+                producto.cantidad = producto.cantidad + variacion;
+                return producto;
             }
 
             return producto;
@@ -118,7 +114,6 @@ class CarritoModelo {
 
         for (const producto of productosSeleccionados) {
             const subtotalProducto = producto.precio * producto.cantidad;
-
             importeTotal += subtotalProducto;
         }
 

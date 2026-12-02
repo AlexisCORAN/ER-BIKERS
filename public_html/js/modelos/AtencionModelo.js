@@ -1,9 +1,3 @@
-
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/javascript.js to edit this template
- */
-
 class AtencionModelo {
 
     constructor() {
@@ -20,19 +14,16 @@ class AtencionModelo {
 
         const fechaRegistro = new Date().toLocaleString('es-PE');
 
-        const nuevaConsulta = {
-            codigo: `SUG-${codigoConsulta}`,
-            fecha: fechaRegistro,
-            ...datos
-        };
+        datos.codigo = `SUG-${codigoConsulta}`;
+        datos.fecha = fechaRegistro;
 
-        historialConsultas.push(nuevaConsulta);
+        historialConsultas.push(datos);
 
         const consultasConvertidas = JSON.stringify(historialConsultas);
 
         localStorage.setItem(this.claveConsultas, consultasConvertidas);
 
-        return nuevaConsulta;
+        return datos;
     }
 
     guardarReclamacion(datos) {
@@ -54,19 +45,16 @@ class AtencionModelo {
 
         const fechaRegistro = new Date().toLocaleString('es-PE');
 
-        const nuevaReclamacion = {
-            codigo: `LR-2026-${codigoCorrelativo}`,
-            fecha: fechaRegistro,
-            ...datos
-        };
+        datos.codigo = `LR-2026-${codigoCorrelativo}`;
+        datos.fecha = fechaRegistro;
 
-        historialReclamaciones.push(nuevaReclamacion);
+        historialReclamaciones.push(datos);
 
         const reclamacionesConvertidas = JSON.stringify(historialReclamaciones);
 
         localStorage.setItem(this.claveReclamaciones, reclamacionesConvertidas);
 
-        return nuevaReclamacion;
+        return datos;
     }
 
     consultarUltimaReclamacion() {

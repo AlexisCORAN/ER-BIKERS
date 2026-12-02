@@ -1,0 +1,46 @@
+/* Acordeón de Preguntas Frecuentes */
+.acordeon-preguntas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 820px;
+}
+
+.pregunta-item {
+    background-color: #22262c;
+    border: 1px solid #2f343b;
+    border-radius: 8px;
+    padding: 18px 22px;
+    transition: border-color 0.3s ease;
+}
+
+.pregunta-item[open] {
+    border-color: #2d8cff;
+}
+
+.pregunta-item summary {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.15rem;
+    color: #ffffff;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pregunta-item summary::after {
+    content: '+';
+    color: #2d8cff;
+    font-size: 1.4rem;
+}
+
+.pregunta-item[open] summary::after {
+    content: '−';
+}
+
+.pregunta-item p {
+    margin-top: 12px;
+    color: #9aa1a9;
+    border-top: 1px solid #2f343b;
+    padding-top: 12px;
+}

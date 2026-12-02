@@ -1,4 +1,3 @@
-
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/javascript.js to edit this template
@@ -12,12 +11,7 @@ class GeneralControlador {
     }
 
     iniciar() {
-        this.navegacionVista.habilitarMenuDesplegable();
-
-        this.navegacionVista.marcarSeccionActual();
-
         const totalUnidades = this.carritoModelo.calcularTotalUnidades();
-
-        this.navegacionVista.actualizarIndicadorCarrito(totalUnidades);
+        this.navegacionVista.cargarComponentes(totalUnidades);
     }
 }
